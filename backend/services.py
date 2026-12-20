@@ -4,7 +4,7 @@ from urllib.parse import quote
 
 import httpx
 
-from engine import profiles
+from .engine import profiles
 
 
 def available():

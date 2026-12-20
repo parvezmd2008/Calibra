@@ -6,8 +6,8 @@ import io
 import zipfile
 
 from fastapi.testclient import TestClient
-import app
-from engine import dashboard, seed
+from backend import api as app
+from backend.engine import dashboard, seed
 
 
 class DemoTests(unittest.TestCase):
@@ -70,14 +70,14 @@ class DemoTests(unittest.TestCase):
 
     def test_cloud_adapter(self):
         with patch.dict(os.environ,{"HINDSIGHT_API_KEY":"test","HINDSIGHT_BASE_URL":"https://example.invalid"}), \
-             patch("services.httpx.Client.post") as post:
+             patch("backend.services.httpx.Client.post") as post:
             post.return_value.json.return_value={"success":True,"text":"Check the sandbox."}
             result=self.client.request("POST","/api/agent/sync",json={"revision":1})
             self.assertEqual(result.json()["count"],40)
             self.assertTrue(post.call_args_list[-2].args[0].endswith("/reflect"))
             self.assertEqual(post.call_args.kwargs["json"]["items"][0]["tags"],["lesson"])
         with patch.dict(os.environ,{"HINDSIGHT_API_KEY":"test","HINDSIGHT_BASE_URL":"https://example.invalid"}), \
-             patch("services.httpx.post") as post:
+             patch("backend.services.httpx.post") as post:
             post.return_value.json.return_value={"results":[{"text":"Design revisions"}]}
             result=self.client.post("/api/agent/recall",json={"revision":1,"id":41})
             self.assertEqual(result.json()["facts"],["Design revisions"])
@@ -101,6 +101,9 @@ class DemoTests(unittest.TestCase):
         with zipfile.ZipFile(io.BytesIO(response.content)) as z:
             self.assertIsNone(z.testzip())
             self.assertIn("calibra/README.md",z.namelist())
+            self.assertIn("calibra/backend/api.py",z.namelist())
+            self.assertIn("calibra/tests/test_app.py",z.namelist())
+            self.assertIn("calibra/docs/cloud-setup.md",z.namelist())
             self.assertFalse(any("sqlite" in n or ".env" in n for n in z.namelist()))
 
 
