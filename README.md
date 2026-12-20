@@ -6,11 +6,11 @@ Calibra compares estimates with completed work to show where a sprint is likely 
 
 ![Calibra sprint planner showing the capacity gauge, accuracy chart, and task list](docs/sprint-planner.jpg)
 
-[Watch the 81-second captioned walkthrough](static/walkthrough.mp4)
+[Watch the 81-second captioned walkthrough](static/walkthrough.mp4) · [Download the source code](https://github.com/parvezmd2008/Calibra/archive/refs/heads/main.zip)
 
 ## Run locally
 
-Use Python 3.11 or 3.12. From the repository directory, start the app with the following commands.
+Use Python 3.11 or 3.12. Clone this repository or download and extract the source archive, then start the app from its folder.
 
 ```sh
 python -m venv .venv
